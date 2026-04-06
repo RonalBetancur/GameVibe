@@ -1,0 +1,266 @@
+/* =========================================
+   1. TU FONDO ANIMADO ORIGINAL (Conservado)
+   ========================================= */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    /* Tu degradado original */
+    background: linear-gradient(135deg, #783666e4, #21abc7, #000000, #57097c, #3a0448);
+    background-size: 400% 400%;
+    animation: moverGradiente 12s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@keyframes moverGradiente {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/*cabecera*/
+.brand-box {
+    text-align: center;
+    padding: 40px 0 20px 0;
+}
+
+h1 {
+    font-size: 3.5rem;
+    margin: 0;
+    letter-spacing: -2px;
+    background: linear-gradient(to bottom, #ffffff, #21abc7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.slogan {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+nav {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 10px 40px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 40px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+nav ul li a:hover, .active {
+    color: #21abc7;
+}
+
+/* cabecera */
+#content {
+    width: 90%;
+    max-width: 1000px;
+    margin-bottom: 50px;
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap; /* Responsivo para móviles */
+}
+
+/* Estilo Base del Cuadro (Glass Card) */
+.glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 25px;
+    padding: 35px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    /* Preparar animación de expansión */
+    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                border 0.4s ease, 
+                box-shadow 0.4s ease;
+}
+
+/* ANIMACIÓN: Expansión ligera al posicionarse sobre el cuadro */
+.glass-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    border: 1px solid rgba(33, 171, 199, 0.5); /* Brillo Cían */
+    box-shadow: 0 20px 40px rgba(33, 171, 199, 0.2);
+}
+
+/* Títulos dentro de los cuadros */
+.glass-card h2 {
+    color: #21abc7;
+    margin-top: 0;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.glass-card p {
+    line-height: 1.7;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: justify;
+}
+
+/* Configuración de anchos de los cuadros */
+.info-panel {
+    flex: 1;
+    min-width: 280px;
+    max-width: 320px;
+}
+
+.form-container {
+    flex: 2;
+    min-width: 300px;
+    max-width: 600px;
+}
+
+/* =========================================
+   4. ESTILOS DE LOS INPUTS (Brillo Gamer)
+   ========================================= */
+.input-group {
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+.formulario-web input[type="text"],
+.formulario-web input[type="email"],
+.formulario-web select,
+.formulario-web textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0, 0, 0, 0.2); /* Fondo oscuro para contraste */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box; /* Asegura padding correcto */
+    font-family: inherit;
+}
+
+/* Estilo para el placeholder */
+::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+/* ANIMACIÓN: Brillo Neón Cían al hacer foco en el cuadro de entrada */
+.formulario-web input:focus, 
+.formulario-web select:focus, 
+.formulario-web textarea:focus {
+    border-color: #21abc7;
+    background: rgba(33, 171, 199, 0.1);
+    box-shadow: 0 0 15px rgba(33, 171, 199, 0.4);
+}
+
+/* Personalización del Select (Flecha) */
+.formulario-web select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23ffffff' d='M10.293 3.293 6 7.586 1.707 3.293A1 1 0 0 0 .293 4.707l5 5a1 1 0 0 0 1.414 0l5-5a1 1 0 1 0-1.414-1.414z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    cursor: pointer;
+}
+
+/* BOTÓN DE ENVÍO (Estilo Energía) */
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, #21abc7, #57097c);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.4s;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+    box-shadow: 0 5px 20px rgba(33, 171, 199, 0.5);
+}
+
+/* Indicador de Estado (Estilo Gaming) */
+.status-indicator {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #21abc7;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.dot {
+    height: 10px;
+    width: 10px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    box-shadow: 0 0 10px #2ecc71;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* =========================================
+   5. FOOTER (Estilo Limpio)
+   ========================================= */
+footer {
+    margin-top: auto;
+    padding: 40px;
+    opacity: 0.5;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* =========================================
+   6. RESPONSIVO (Móviles)
+   ========================================= */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .info-panel, .form-container {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    h1 { font-size: 2.5rem; }
+    nav ul { gap: 10px; flex-wrap: wrap; justify-content: center; }
+}

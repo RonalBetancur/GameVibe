@@ -1,0 +1,183 @@
+/* --- TU FONDO ORIGINAL ANIMADO --- */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    background: linear-gradient(135deg, #783666e4, #21abc7, #000000, #57097c, #3a0448);
+    background-size: 400% 400%;
+    animation: moverGradiente 12s ease infinite;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@keyframes moverGradiente {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- CABECERA Y NAVEGACIÓN --- */
+.brand-box {
+    text-align: center;
+    padding: 40px 0;
+}
+
+h1 {
+    font-size: 4rem;
+    margin: 0;
+    letter-spacing: -2px;
+    background: linear-gradient(to bottom, #ffffff, #21abc7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.slogan {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    opacity: 0.8;
+}
+
+nav {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 10px 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-bottom: 50px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav ul li a:hover, .active {
+    color: #21abc7;
+}
+
+/* --- CONTENEDOR DE CUADROS (GLASS CARDS) --- */
+#content {
+    width: 90%;
+    max-width: 1000px;
+    text-align: center;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    transition: transform 0.4s ease, border 0.4s ease;
+}
+
+/* Animación de expansión al pasar el mouse */
+.glass-card:hover {
+    transform: scale(1.02);
+    border: 1px solid #21abc7;
+}
+
+.glass-card h2 {
+    color: #21abc7;
+    margin-top: 0;
+}
+
+.glass-card p {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    text-align: justify;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* --- GALERÍA DENTRO DEL CONTENIDO --- */
+.gallery-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.photo-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: 0.4s;
+    width: 45%;
+}
+
+.photo-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    border-color: #21abc7;
+}
+
+.photo-card img {
+    width: 100%;
+    border-radius: 15px;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-label {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #21abc7;
+}
+
+footer {
+    padding: 50px;
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
+
+/* --- ANIMACIÓN AL PASAR EL CURSOR (HOVER) --- */
+.photo-card:hover {
+    transform: scale(1.05); /* Expansión ligera */
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid #21abc7;
+    box-shadow: 0 20px 40px rgba(33, 171, 199, 0.4);
+}
+
+.photo-card:hover img {
+    transform: scale(1.1); /* Zoom suave a la foto interna */
+}
+
+/* Info extra que aparece al hover */
+.card-info {
+    position: absolute;
+    bottom: -50px;
+    left: 0;
+    width: 100%;
+    background: rgba(33, 171, 199, 0.8);
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+    transition: 0.4s;
+    font-weight: bold;
+}
+
+.photo-card:hover .card-info {
+    bottom: 0;
+}
+
+footer {
+    margin-top: auto;
+    padding: 20px;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}

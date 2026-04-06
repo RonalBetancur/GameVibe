@@ -1,0 +1,141 @@
+/* Tu fondo original mejorado */
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Gill Sans', sans-serif;
+    background: linear-gradient(135deg, #783666e4, #21abc7, #000000, #57097c, #3a0448);
+    background-size: 400% 400%;
+    animation: moverGradiente 10s ease infinite;
+    color: white;
+    overflow: hidden;
+}
+
+@keyframes moverGradiente {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* El Cuadro Principal (Efecto Cristal) */
+.glass-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px); /* Desenfoque de fondo */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    border-radius: 25px;
+    width: 350px;
+    min-height: 450px;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+/* Animación al posicionarse sobre el cuadro */
+.glass-container:hover {
+    transform: scale(1.02);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+h2 {
+    color: white;
+    margin-bottom: 25px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+/* Inputs con estilo de cuadro */
+.input-wrapper {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+    box-sizing: border-box;
+}
+
+input::placeholder { color: rgba(255,255,255,0.7); }
+
+input:focus {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 10px rgba(33, 171, 199, 0.5);
+}
+
+/* Botones con animaciones */
+.main-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #21abc7;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.main-button:hover {
+    background: #783666;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(120, 54, 102, 0.4);
+}
+
+/* Selector de pestañas */
+.toggle-container {
+    width: 200px;
+    height: 40px;
+    margin: 0 auto 30px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+}
+
+.toggle-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 2;
+    font-size: 0.8rem;
+}
+
+#btn-color {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: #21abc7;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+/* Control de visibilidad */
+.form-box {
+    display: none;
+    animation: slideIn 0.5s forwards;
+}
+
+.form-box.active {
+    display: block;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#mensaje { font-size: 1rem; margin-top: 15px; color: #ffeb3b; }
+
+
+  
